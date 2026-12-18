@@ -63,3 +63,44 @@
 - How should signing requests be independently authorized?
 - How could suspicious transaction activity be detected earlier?
 - How could incident containment invalidate existing on-chain authorizations?
+
+---
+
+## 8. Security Finding 01 – Employee Workstation Compromise
+
+### 8.1 Incident Evidence
+Binance reported that an engineer downloaded malicious software through a fake recruitment assignment. The malicious code executed on the employee's workstation and communicated with attacker-controlled infrastructure.
+
+### 8.2 Security Risk
+A compromised developer workstation can expose credentials, active sessions and access to internal development resources.
+
+### 8.3 Security Assessment
+The incident demonstrates the risks of executing untrusted code in a developer environment and the importance of endpoint protection.
+
+### 8.4 Recommended Security Controls
+
+| Security Control | Purpose |
+|---|---|
+| Application Allowlisting | Prevent unauthorized applications from executing |
+| EDR | Detect and respond to suspicious endpoint activity |
+| Least Privilege | Restrict unnecessary employee permissions |
+| Secure Web Gateway | Control access to risky websites and downloads |
+| Developer Environment Isolation | Separate untrusted code from sensitive systems |
+| Credential Protection | Protect credentials and authentication tokens |
+
+### 8.5 Validation Plan
+1. Create a harmless test executable in a controlled Windows lab.
+2. Configure an application execution restriction.
+3. Attempt to execute the unapproved application.
+4. Verify that execution is blocked.
+5. Review the security logs.
+6. Document the test results.
+
+### 8.6 Learning Outcome
+Application Allowlisting, EDR and least privilege provide complementary security protections. No single control can prevent every endpoint compromise.
+
+### 8.7 Evidence Classification
+- Confirmed: Malicious code executed on an engineer's workstation.
+- Analyst assessment: A compromised developer endpoint can create risks to internal resources.
+- Recommendations: Defensive controls proposed for our project.
+- Limitation: These recommendations do not establish which controls were absent from Binance's environment.
