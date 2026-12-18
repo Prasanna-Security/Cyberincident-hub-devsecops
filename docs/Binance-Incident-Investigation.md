@@ -104,3 +104,72 @@ Application Allowlisting, EDR and least privilege provide complementary security
 - Analyst assessment: A compromised developer endpoint can create risks to internal resources.
 - Recommendations: Defensive controls proposed for our project.
 - Limitation: These recommendations do not establish which controls were absent from Binance's environment.
+### 8.8 Application Allowlisting – Initial Lab Simulation
+
+**Environment:** Windows 10 Pro Virtual Machine
+
+**Tool:** Microsoft AppLocker
+
+**Test Type:** Policy simulation (not enforced)
+
+| Test File | Policy Decision | Result |
+|---|---|---|
+| TestApp.ps1 | Allowed | Matched explicit hash-based Allow rule |
+| UnapprovedApp.ps1 | DeniedByDefault | No matching Allow rule |
+
+**Observation:**
+
+The AppLocker simulation allowed the approved test script based on its SHA-256 hash. The unapproved script received a DeniedByDefault decision.
+
+**Limitation:**
+
+This was a policy simulation only. Actual execution blocking has not yet been demonstrated.
+
+**Evidence Screenshot:**
+
+### 8.8 Application Allowlisting – Initial Lab Simulation
+
+**Environment:** Windows 10 Pro Virtual Machine
+
+**Tool:** Microsoft AppLocker
+
+**Test Type:** Policy simulation (not enforced)
+
+| Test File | Policy Decision | Result |
+|---|---|---|
+| TestApp.ps1 | Allowed | Matched explicit hash-based Allow rule |
+| UnapprovedApp.ps1 | DeniedByDefault | No matching Allow rule |
+
+Observation:
+
+The AppLocker simulation allowed the approved test script based on its SHA-256 hash. The unapproved script received a DeniedByDefault decision.
+
+Limitation:
+
+This was a policy simulation only. Actual execution blocking has not yet been demonstrated.
+
+Evidence Screenshot:
+### 8.8 Application Allowlisting – Initial Lab Simulation
+
+**Environment:** Windows 10 Pro Virtual Machine
+
+**Tool:** Microsoft AppLocker
+
+**Test Type:** Policy simulation (not enforced)
+
+| Test File | Policy Decision | Result |
+|---|---|---|
+| TestApp.ps1 | Allowed | Matched explicit hash-based Allow rule |
+| UnapprovedApp.ps1 | DeniedByDefault | No matching Allow rule |
+
+**Observation:**
+
+The AppLocker simulation allowed the approved test script based on its SHA-256 hash. The unapproved script received a DeniedByDefault decision.
+
+**Limitation:**
+
+This was a policy simulation only. Actual execution blocking has not yet been demonstrated.
+
+**Evidence Screenshot:**
+
+![AppLocker policy simulation](evidence/binance/security-finding-01/applocker-policy-simulation.png)
