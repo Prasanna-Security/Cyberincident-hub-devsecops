@@ -1,4 +1,4 @@
-```yaml
+
 name: CyberIncident Hub - Security Pipeline
 
 on:
@@ -64,4 +64,3 @@ jobs:
             -v "${{ github.workspace }}/frontend:/src" \
             semgrep/semgrep \
             semgrep scan --config p/javascript --no-git-ignore /src/src
-```
