@@ -148,28 +148,45 @@ Limitation:
 
 This was a policy simulation only. Actual execution blocking has not yet been demonstrated.
 
-Evidence Screenshot:
-### 8.8 Application Allowlisting – Initial Lab Simulation
-
-**Environment:** Windows 10 Pro Virtual Machine
-
-**Tool:** Microsoft AppLocker
-
-**Test Type:** Policy simulation (not enforced)
-
-| Test File | Policy Decision | Result |
-|---|---|---|
-| TestApp.ps1 | Allowed | Matched explicit hash-based Allow rule |
-| UnapprovedApp.ps1 | DeniedByDefault | No matching Allow rule |
-
-**Observation:**
-
-The AppLocker simulation allowed the approved test script based on its SHA-256 hash. The unapproved script received a DeniedByDefault decision.
-
-**Limitation:**
-
-This was a policy simulation only. Actual execution blocking has not yet been demonstrated.
 
 **Evidence Screenshot:**
 
 ![AppLocker policy simulation](evidence/binance/security-finding-01/applocker-policy-simulation.png)
+
+### 8.9 AppLocker Policy Testing and Validation
+
+**Objective:** Validate whether AppLocker can distinguish between an approved script and an unapproved script using a hash-based allowlisting policy.
+
+**Test Environment:** Windows 10 Pro Virtual Machine  
+**Test Location:** `C:\AppLockerLab`
+
+**Test Cases:**
+
+| Test ID | Test Description | Expected Result | Observed Result | Status |
+|---|---|---|---|---|
+| APP-01 | Simulate execution of approved TestApp.ps1 | Allowed | Allowed | PASS |
+| APP-02 | Simulate execution of UnapprovedApp.ps1 | DeniedByDefault | DeniedByDefault | PASS |
+| APP-03 | Verify effective AppLocker policy | Script collection in AuditOnly mode | AuditOnly confirmed | PASS |
+| APP-04 | Verify AppLocker audit events | Relevant audit events generated | Event ID 8009 reported component unavailable | BLOCKED |
+| APP-05 | Verify actual execution blocking | Unapproved script blocked | Not tested | PENDING |
+
+**Testing Procedure:**
+
+1. Created two harmless PowerShell test scripts.
+2. Generated a SHA-256 hash-based Allow rule for TestApp.ps1.
+3. Created default AppLocker Script Rules.
+4. Used Test-AppLockerPolicy to simulate policy decisions.
+5. Confirmed the approved script received an Allowed decision.
+6. Confirmed the unapproved script received a DeniedByDefault decision.
+7. Configured Script Rules in AuditOnly mode.
+8. Verified the effective policy using Get-AppLockerPolicy.
+
+**Findings:**
+
+The policy simulation successfully distinguished the approved script from the unapproved script. However, the Windows 10 VM returned Event ID 8009 indicating that the AppLocker component was unavailable on the installed SKU.
+
+Consequently, actual enforcement and runtime audit logging could not be validated.
+
+**Conclusion:**
+
+Hash-based application allowlisting was successfully demonstrated through policy simulation. Further validation using an updated, supported Windows environment is required to demonstrate actual enforcement.
