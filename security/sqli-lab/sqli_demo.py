@@ -33,22 +33,22 @@ print("Dummy users inserted successfully.")
 conn.close()
 
 # Intentionally vulnerable login function
-def vulnerable_login(username, password):
+
+# Secure login function using parameterized SQL
+def secure_login(username, password):
 
     conn = sqlite3.connect("sqli_lab.db")
     cursor = conn.cursor()
 
-    # WARNING: User input is directly joined into SQL
-    query = (
-        "SELECT * FROM lab_users "
-        "WHERE username = '" + username +
-        "' AND password = '" + password + "'"
-    )
+    query = """
+        SELECT * FROM lab_users
+        WHERE username = ? AND password = ?
+    """
 
     print("\nSQL query being executed:")
     print(query)
 
-    cursor.execute(query)
+    cursor.execute(query, (username, password))
     result = cursor.fetchone()
 
     conn.close()
@@ -60,9 +60,10 @@ def vulnerable_login(username, password):
         print("\nInvalid username or password.")
 
 
+
 # Get login details from the user
 username = input("Enter username: ")
 password = input("Enter password: ")
 
-vulnerable_login(username, password)
+secure_login(username, password)
 
