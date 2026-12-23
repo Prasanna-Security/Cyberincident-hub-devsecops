@@ -237,3 +237,5 @@ frontend/dist/
 
 # Python virtual environments
 backend/venv/
+# SQL Injection lab - exclude local database
+security/sqli-lab/*.db
