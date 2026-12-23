@@ -1,20 +1,10 @@
-
 rules:
-  - id: cyberincident-unsafe-sql-concatenation
-    message: >-
-      Possible SQL injection: SQL query is constructed using string
-      concatenation. Use parameterized queries instead.
+  - id: cyberincident-sql-string-concatenation
+    message: "Potential SQL injection: SQL query is built using string concatenation."
     severity: ERROR
     languages:
       - python
     pattern: |
-      $QUERY = $LEFT + $INPUT + $RIGHT
-            - name: Run Custom SQL Injection Security Scan
-        run: |
-          docker run --rm \
-            -v "${{ github.workspace }}/security:/src" \
-            semgrep/semgrep \
-            semgrep scan \
-            --config /src/semgrep-rules/sqli-rule.yml \
-            --error \
-            /src/sqli-lab
+      $QUERY = (
+        ... + $INPUT + ...
+      )
