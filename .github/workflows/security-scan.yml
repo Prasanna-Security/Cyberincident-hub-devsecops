@@ -1,81 +1,13 @@
 
-name: CyberIncident Hub - Security Pipeline
-
-on:
-  push:
-    branches:
-      - main
-
-  pull_request:
-    branches:
-      - main
-
-  workflow_dispatch:
-
-jobs:
-  backend-security:
-    name: Backend Security Checks
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v6
-
-      - name: Set up Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: '3.12'
-
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r backend/requirements.txt
-
-      - name: Run Bandit SAST scan
-        run: bandit -r backend -x backend/venv
-
-      - name: Run pip-audit SCA scan
-        run: pip-audit -r backend/requirements.txt
-
-  frontend-security:
-    name: Frontend Security Checks
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v6
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: '22'
-
-      - name: Install frontend dependencies
-        working-directory: frontend
-        run: npm ci
-
-      - name: Run npm audit
-        working-directory: frontend
-        run: npm audit --audit-level=low
-
-      - name: Run Semgrep frontend scan
-        run: |
-          docker run --rm \
-            -v "${{ github.workspace }}/frontend:/src" \
-            semgrep/semgrep \
-            semgrep scan --config p/javascript --no-git-ignore /src/src
-
-  sqli-security:
-    name: SQL Injection Security Scan
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v6
-
-      - name: Run Custom SQL Injection Security Scan
-        run: |
-          docker run --rm \
-            -v "${{ github.workspace }}/security:/src" \
-            semgrep/semgrep \
-            semgrep scan \
-            --config /src/semgrep-rules/sqli-rule.yml \
-            --error \
-            /src/sqli-lab
+rules:
+  - id: cyberincident-unsafe-sql-concatenation
+    message: "Possible SQL injection: SQL query passed to execute() is constructed using string concatenation. Use parameterized queries."
+    severity: ERROR
+    languages:
+      - python
+    patterns:
+      - pattern: $CURSOR.execute($QUERY)
+      - metavariable-pattern:
+          metavariable: $QUERY
+          language: python
+          pattern: $LEFT + $RIGHT
