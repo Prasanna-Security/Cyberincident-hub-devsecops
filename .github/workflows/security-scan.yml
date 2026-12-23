@@ -16,7 +16,6 @@ jobs:
   backend-security:
     name: Backend Security Checks
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
@@ -40,7 +39,6 @@ jobs:
   frontend-security:
     name: Frontend Security Checks
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
@@ -58,18 +56,16 @@ jobs:
         working-directory: frontend
         run: npm audit --audit-level=low
 
-      - name: Run Semgrep SAST scan
+      - name: Run Semgrep frontend scan
         run: |
           docker run --rm \
             -v "${{ github.workspace }}/frontend:/src" \
             semgrep/semgrep \
             semgrep scan --config p/javascript --no-git-ignore /src/src
 
-
-      sqli-security:
+  sqli-security:
     name: SQL Injection Security Scan
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
