@@ -1,3 +1,4 @@
+
 rules:
   - id: cyberincident-sql-string-concatenation
     message: "Potential SQL injection: SQL query is built using string concatenation."
