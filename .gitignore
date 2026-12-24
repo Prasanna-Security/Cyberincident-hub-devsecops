@@ -224,18 +224,47 @@ __marimo__/
 # CyberIncident Hub - local and sensitive files
 database/*.db
 database/*.db-journal
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
 bandit-report.json
 
 # Frontend dependencies and build output
 frontend/node_modules/
 frontend/dist/
+node_modules/
 
 # Environment files
 .env
 .env.*
 !.env.example
 
+# Local credentials and signing material
+secrets/
+**/secrets/
+**/secrets.*
+**/credentials.*
+**/api_keys.*
+**/api-keys.*
+**/jwt_secret.*
+**/jwt-secret.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.jwt
+
 # Python virtual environments
 backend/venv/
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*~
+
 # SQL Injection lab - exclude local database
 security/sqli-lab/*.db

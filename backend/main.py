@@ -7,7 +7,7 @@ from slowapi import _rate_limit_exceeded_handler
 from fastapi import FastAPI, HTTPException, Depends
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from pwdlib import PasswordHash
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from database import SessionLocal
 from models import User
 import os
@@ -97,7 +97,7 @@ def get_current_user(
 
 class UserRegister(BaseModel):
     username: str
-    password: str
+    password: str = Field(min_length=12, max_length=128)
 
 class UserLogin(BaseModel):
     username: str
@@ -168,7 +168,8 @@ def admin_dashboard(
     }
 
 @app.post("/register", status_code=201)
-def register(user: UserRegister):
+@limiter.limit("5/minute")
+def register(request: Request, user: UserRegister):
     db = SessionLocal()
 
     try:
